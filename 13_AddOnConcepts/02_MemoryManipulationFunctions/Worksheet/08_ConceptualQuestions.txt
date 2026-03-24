@@ -1,0 +1,102 @@
+/*
+
+Why is memset commonly used after dynamic memory allocation?
+What are the risks of using memcpy incorrectly?
+How does memmove avoid problems caused by overlapping memory regions?
+How does memcmp determine the result if two arrays are not equal?
+What happens if memchr does not find the given character?
+
+*/
+
+1.When memory is allocated using functions like malloc(), the memory contains garbage values (random data already present in that memory location).
+
+Example:
+int *ptr = malloc(10 * sizeof(int));
+The array elements may contain random values.
+So programmers use memset() to initialize the memory.
+
+Example:
+memset(ptr, 0, 10 * sizeof(int));
+This sets all memory bytes to 0, making the array elements predictable and safe to use.
+
+Reason: 
+Removes garbage values
+Initializes memory
+Prevents unexpected behavior
+
+2.memcpy() copies memory without checking overlaps.
+
+Risks:
+i)Overlapping memory
+memcpy(arr+2, arr, 3);
+This causes undefined behavior.
+
+ii)Buffer overflow
+If the destination buffer is smaller, memory corruption may occur.
+
+iii)Incorrect size
+Copying wrong number of bytes may:
+corrupt memory
+crash the program
+
+iv)Security issues
+Incorrect copying can lead to vulnerabilities.
+
+Safer alternative for overlapping memory: memmove().
+
+3.memmove() is designed to handle overlapping memory safely.
+
+How it works:
+i)f destination overlaps after source
+→ It copies from end to start.
+
+ii)If destination is before source
+→ It copies normally from start to end.
+
+Sometimes it may also use a temporary buffer internally.
+
+Example:
+memmove(data + 2, data, 3);
+This avoids overwriting source data during copying.
+
+4.memcmp() compares byte by byte.
+
+Steps:
+i)Compare first byte
+ii)If equal → move to next
+iii)Stop at first difference
+
+Return value is:
+< 0   if first array < second array
+= 0   if arrays are equal
+> 0   if first array > second array
+
+Example:
+char a[] = "abcde";
+char b[] = "abcdf";
+
+Difference:
+'e' (101) - 'f' (102) = -1
+
+Return value:
+-1
+
+5.memchr() searches for a character in a memory block.
+
+Prototype:
+void *memchr(const void *ptr, int value, size_t num);
+
+If the character is found
+→ returns pointer to that location
+
+If the character is not found
+→ returns NULL
+
+Example:
+char str[] = "hello";
+char *p = memchr(str, 'z', strlen(str));
+if(p == NULL)
+    printf("Character not found");
+
+Output:
+Character not found

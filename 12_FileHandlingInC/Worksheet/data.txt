@@ -1,0 +1,4 @@
+lines, some end with ;
+hii;
+hello;
+how are you;

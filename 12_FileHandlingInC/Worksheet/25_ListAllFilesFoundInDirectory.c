@@ -1,0 +1,31 @@
+#include <stdio.h>
+#include <dirent.h>
+
+int main()
+{
+    DIR *dir;
+    struct dirent *entry;
+    char folder[100];
+
+    printf("Enter directory name: ");
+    scanf("%s", folder);
+
+    dir = opendir(folder);
+
+    if(dir == NULL)
+    {
+        printf("Cannot open directory\n");
+        return 1;
+    }
+
+    printf("Files in directory:\n");
+
+    while((entry = readdir(dir)) != NULL)
+    {
+        printf("%s\n", entry->d_name);
+    }
+
+    closedir(dir);
+
+    return 0;
+}
